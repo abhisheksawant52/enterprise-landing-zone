@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-landing-zone"
+version = "0.1.0"
+description = "Terraform AWS landing zone with a Python orchestrator that renders, validates, and drives landing-zone configuration"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Sawant" }]
+keywords = [
+    "aws",
+    "landing-zone",
+    "terraform",
+    "cloud-foundations",
+    "governance",
+    "orchestration",
+]
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "click>=8.1",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "black>=24.0", "pre-commit>=3.7"]
+
+[project.scripts]
+landing-zone = "landing_zone.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abhisheksawant52/enterprise-landing-zone"
+Issues = "https://github.com/abhisheksawant52/enterprise-landing-zone/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Terraform
+.terraform/
+.terraform.tfstate.lock.info
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+tfplan
+*.tfplan
+
+# Local variable files (never commit real values); keep the examples
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!terraform/environments/**/*.tfvars
+# ...but never the orchestrator-rendered output
+terraform/environments/**/generated.tfvars
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
